@@ -1,0 +1,325 @@
+---
+/**
+ * Animated line-art Mumbai skyline (pure SVG + CSS, no JS).
+ * Landmarks, left → right: CST, Gateway of India, Taj Mahal Palace, Worli towers,
+ * Bandra–Worli Sea Link — with the Queen's Necklace (Marine Drive) in the foreground.
+ * Strokes use `currentColor`, so palette changes happen via the Tailwind text-* classes.
+ */
+
+const SUN = { cx: 690, cy: 52 };
+const sunRays = Array.from({ length: 8 }, (_, i) => {
+  const angle = (i * Math.PI) / 4;
+  const point = (r: number) => `${(SUN.cx + r * Math.cos(angle)).toFixed(1)} ${(SUN.cy + r * Math.sin(angle)).toFixed(1)}`;
+  return `M${point(19)}L${point(24)}`;
+}).join('');
+
+const seaLinkPiers = Array.from({ length: 15 }, (_, i) => `M${505 + i * 20} 136v14`).join('');
+const mainCables = [520, 540, 560, 580, 620, 640, 660, 680].map((x) => `M600 62L${x} 136`).join('');
+const sideCables = [700, 712, 748, 760, 772].map((x) => `M730 88L${x} 136`).join('');
+
+const tajWindows = [
+  { x: 316, y: 110, delay: 0 },
+  { x: 346, y: 122, delay: 1.2 },
+  { x: 366, y: 134, delay: 0.6 },
+  { x: 326, y: 134, delay: 2.1 },
+  { x: 376, y: 110, delay: 1.6 },
+];
+const towerWindows = [
+  { x: 464, y: 92, delay: 0.4 },
+  { x: 474, y: 116, delay: 1.8 },
+  { x: 464, y: 132, delay: 1 },
+];
+---
+
+<figure class="flex flex-col items-center gap-3">
+  <svg
+    viewBox="0 0 800 200"
+    class="skyline h-auto w-full"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.25"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    role="img"
+    aria-labelledby="skyline-title"
+  >
+    <title id="skyline-title">
+      Mumbai skyline: Chhatrapati Shivaji Terminus, Gateway of India, Taj Mahal Palace and the Bandra–Worli
+      Sea Link, with Marine Drive's Queen's Necklace
+    </title>
+
+    <!-- Sky -->
+    <g class="text-zinc-300">
+      <circle cx={SUN.cx} cy={SUN.cy} r="14" />
+      <path class="sun-rays" d={sunRays} />
+      <g transform="translate(70 22)">
+        <path class="cloud" d="M0 14a8 8 0 0 1 8-8 12 12 0 0 1 22-3 8 8 0 0 1 12 11z" />
+      </g>
+      <g transform="translate(520 18)">
+        <path class="cloud cloud-slow" d="M0 12a7 7 0 0 1 7-7 10 10 0 0 1 19-2 7 7 0 0 1 10 9z" />
+      </g>
+      <g class="birds" stroke-width="1">
+        <path d="M250 50q3-3 6 0q3-3 6 0" />
+        <path d="M266 42q2.5-2.5 5 0q2.5-2.5 5 0" />
+        <path d="M262 58q2-2 4 0q2-2 4 0" />
+      </g>
+    </g>
+
+    <!-- Distant skyline -->
+    <path
+      class="text-zinc-200"
+      d="M0 150V128h14v-10h12v10h8v-24h8v-6h4v6h8v18h12v-10h12v18h12v-14h10v-8h12v16h12v-24h8v-8h4v8h8v26h12v-12h14v14h12v-22h12v14h12v10h12v-18h12v-10h10v16h12v8h12v-16h12v12h12v-26h8v-8h4v8h8v24h12v8h12v-20h14v10h12v-18h10v24h12v-10h12v14h12v-24h10v12h12v10h12v-16h12v12h12v-24h8v-6h4v6h8v20h12v10h12v-16h14v12h12v-18h10v14h14v10h12v-14h12v-12h10v18h12v6h14v-18h12v10h12v-18h8v-6h4v6h8v22h12v-10h14v14h12v-20h12v12h14v10h12v-18h12v12h12v-20h10v14h12v10h18v22"
+    />
+
+    <!-- Chhatrapati Shivaji Terminus -->
+    <g class="fill-white text-zinc-400">
+      <path d="M30 150V110h110v40" />
+      <path d="M70 110V80h30v30" />
+      <path d="M68 80q17-34 34 0" />
+      <path d="M85 63v-9M82 57h6" />
+      <path d="M30 110V96h10v14M130 110V96h10v14M30 96l5-9 5 9M130 96l5-9 5 9" />
+      <circle cx="85" cy="95" r="5" />
+      <path d="M77 150v-14a8 8 0 0 1 16 0v14" />
+    </g>
+    <g class="text-zinc-300">
+      <path d="M30 118h110" stroke-dasharray="2 3" />
+      <path
+        d="M38 142v-8a4 4 0 0 1 8 0v8M50 142v-8a4 4 0 0 1 8 0v8M62 142v-8a4 4 0 0 1 8 0v8M100 142v-8a4 4 0 0 1 8 0v8M112 142v-8a4 4 0 0 1 8 0v8M124 142v-8a4 4 0 0 1 8 0v8"
+      />
+    </g>
+
+    <!-- Palm trees -->
+    <g class="text-zinc-400">
+      <path d="M156 150q-2-18 3-34M159 116q-10-4-16 4M159 116q-8-10-18-8M159 116q8-10 18-6M159 116q10-2 14 8M159 116q0-10 4-14" />
+      <path d="M292 150q2-16-2-30M290 120q-10-3-15 5M290 120q-7-9-16-7M290 120q8-9 16-5M290 120q9-1 12 8M290 120q1-9 5-12" />
+    </g>
+
+    <!-- Gateway of India -->
+    <g class="fill-white text-zinc-400">
+      <path d="M166 150v-6h118v6" />
+      <path d="M180 144V84h90v60" />
+      <path d="M210 144v-30a15 15 0 0 1 30 0v30" />
+      <path d="M188 144v-16a6 6 0 0 1 12 0v16M250 144v-16a6 6 0 0 1 12 0v16" />
+      <path d="M180 84V68h10v16M260 84V68h10v16M180 68q5-10 10 0M260 68q5-10 10 0" />
+      <path d="M210 84q15-20 30 0M225 64v-5" />
+    </g>
+    <g class="text-zinc-300">
+      <path d="M180 92h90M180 98h90" />
+      <path d="M186 106h78" stroke-dasharray="1 3" />
+      <path d="M190 112h10v8h-10zM250 112h10v8h-10z" />
+      <path d="M185 58v-2M265 58v-2" />
+    </g>
+
+    <!-- Taj Mahal Palace -->
+    <g class="fill-white text-zinc-400">
+      <path d="M302 150V100h92v50" />
+      <path d="M332 100v-4h32v4M330 96q18-40 36 0M348 68v-8" />
+      <path d="M302 100q6-12 12 0M382 100q6-12 12 0M318 100q5-9 10 0M368 100q5-9 10 0" />
+    </g>
+    <path class="text-zinc-300" d="M308 112h80M308 124h80M308 136h80" stroke-dasharray="4 6" />
+
+    <!-- Worli towers -->
+    <g class="fill-white text-zinc-400">
+      <path d="M410 150v-24h24v24M412 126v-16h20v16M408 110v-14h24v14M411 96v-12h22v12" />
+      <path d="M436 150V46l10-10 10 10v104M446 36v-8" />
+      <path d="M460 150V80h22v70" />
+    </g>
+    <g class="text-zinc-300">
+      <path d="M446 50v96" stroke-dasharray="2 4" />
+      <path d="M466 88v58M476 88v58" stroke-dasharray="1 5" />
+      <path d="M414 118h16M414 104h16" stroke-dasharray="1 3" />
+    </g>
+
+    <!-- Bandra–Worli Sea Link -->
+    <g class="text-zinc-300" stroke-width="0.75">
+      <path d={mainCables} />
+      <path d={sideCables} />
+    </g>
+    <g class="text-zinc-400">
+      <path d="M495 136h300" />
+      <path d={seaLinkPiers} />
+      <path class="fill-white" d="M592 136l8-80 8 80M596 108h8M600 56v-6" />
+      <path class="fill-white" d="M724 136l6-54 6 54M727 116h6M730 82v-4" />
+    </g>
+
+    <!-- Lights -->
+    <g class="text-amber-400" fill="currentColor" stroke="none">
+      {
+        [...tajWindows, ...towerWindows].map((w) => (
+          <rect class="twinkle" x={w.x} y={w.y} width="4" height="4" style={`animation-delay:${w.delay}s`} />
+        ))
+      }
+      <circle class="blink" cx="446" cy="26" r="1.8" />
+      <circle class="blink" cx="600" cy="48" r="1.6" style="animation-delay:0.8s" />
+      <circle class="blink" cx="730" cy="76" r="1.4" style="animation-delay:1.6s" />
+      <circle class="car" cx="498" cy="133.5" r="1.4" />
+      <circle class="car" cx="498" cy="133.5" r="1.4" style="animation-delay:-3.5s" />
+      <circle class="car car-reverse" cx="792" cy="138.5" r="1.4" />
+      <circle class="car car-reverse" cx="792" cy="138.5" r="1.4" style="animation-delay:-5s" />
+    </g>
+
+    <!-- Sea -->
+    <g class="text-zinc-300">
+      <path d="M0 150h800" class="text-zinc-400" stroke="currentColor" />
+      <path class="wave" d="M8 158h784" stroke-dasharray="18 12" style="--shift:-60px;animation-duration:7s" />
+      <path class="wave" d="M24 166h752" stroke-dasharray="10 16" style="--shift:52px;animation-duration:9s" />
+      <path class="wave" d="M48 174h704" stroke-dasharray="6 20" style="--shift:-52px;animation-duration:11s" />
+      <path d="M225 154v10M600 154v14M730 154v10M446 154v8" stroke-dasharray="2 3" />
+    </g>
+
+    <!-- Boat -->
+    <g class="boat fill-white text-zinc-400">
+      <path d="M332 166h26l-4 5h-18z" />
+      <path d="M345 166v-16l9 14z" />
+    </g>
+
+    <!-- Marine Drive: the Queen's Necklace -->
+    <path class="text-zinc-300" d="M-10 194Q180 174 430 192" />
+    <path
+      class="necklace text-amber-400"
+      d="M-10 191Q180 171 430 189"
+      stroke-width="2.5"
+      stroke-dasharray="0 12"
+    />
+  </svg>
+  <figcaption class="font-mono text-xs text-zinc-400">
+    based in mumbai, india · 19.07° N, 72.87° E
+  </figcaption>
+</figure>
+
+<style>
+  .skyline :global(*) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .wave {
+    animation: sky-wave linear infinite;
+  }
+  .twinkle {
+    animation: sky-twinkle 3.2s ease-in-out infinite;
+  }
+  .necklace {
+    animation: sky-twinkle 4s ease-in-out infinite;
+  }
+  .blink {
+    animation: sky-blink 2.4s linear infinite;
+  }
+  .car {
+    animation: sky-drive 7s linear infinite;
+  }
+  .car-reverse {
+    animation-name: sky-drive-reverse;
+    animation-duration: 9s;
+  }
+  .birds {
+    animation: sky-fly 16s ease-in-out infinite alternate;
+  }
+  .boat {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sky-bob 4s ease-in-out infinite;
+  }
+  .cloud {
+    animation: sky-float 18s ease-in-out infinite alternate;
+  }
+  .cloud-slow {
+    animation-duration: 26s;
+  }
+  .sun-rays {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sky-spin 40s linear infinite;
+  }
+
+  @keyframes sky-wave {
+    to {
+      stroke-dashoffset: var(--shift);
+    }
+  }
+  @keyframes sky-twinkle {
+    0%,
+    100% {
+      opacity: 0.95;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+  @keyframes sky-blink {
+    0%,
+    85%,
+    100% {
+      opacity: 0.15;
+    }
+    92% {
+      opacity: 1;
+    }
+  }
+  @keyframes sky-drive {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    6%,
+    94% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(294px);
+      opacity: 0;
+    }
+  }
+  @keyframes sky-drive-reverse {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    6%,
+    94% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(-294px);
+      opacity: 0;
+    }
+  }
+  @keyframes sky-fly {
+    0% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(40px, -6px);
+    }
+    100% {
+      transform: translate(80px, 2px);
+    }
+  }
+  @keyframes sky-bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(1.5px) rotate(-2deg);
+    }
+  }
+  @keyframes sky-float {
+    from {
+      transform: translateX(-8px);
+    }
+    to {
+      transform: translateX(16px);
+    }
+  }
+  @keyframes sky-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skyline :global(*) {
+      animation: none !important;
+    }
+  }
+</style>

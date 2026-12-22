@@ -1,0 +1,26 @@
+---
+import type { SkillGroup } from '~/data/skills';
+
+interface Props {
+  groups: SkillGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+<dl class="flex flex-col gap-4">
+  {
+    groups.map((group) => (
+      <div class="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-4">
+        <dt class="pt-0.5 font-mono text-xs tracking-wider text-zinc-400 uppercase">{group.category}</dt>
+        <dd>
+          <ul class="flex flex-wrap gap-1.5">
+            {group.items.map((skill) => (
+              <li class="tag">{skill}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))
+  }
+</dl>

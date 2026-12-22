@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+
+  /* Scale the whole layout up a touch on large screens. */
+  @media (min-width: 1280px) {
+    html {
+      font-size: 18px;
+    }
+  }
+  @media (min-width: 1536px) {
+    html {
+      font-size: 20px;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-zinc-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-zinc-900 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-zinc-900;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Small bordered mono label used for tech stacks and skills. */
+@utility tag {
+  @apply inline-flex items-center border border-zinc-200 px-1.5 py-0.5 font-mono text-xs text-zinc-600;
+}

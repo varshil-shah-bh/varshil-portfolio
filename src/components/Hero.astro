@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import profileImage from '~/assets/profile.jpg';
+import { SITE } from '~/config/site';
+import Icon, { type IconName } from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  /** Optional one-line stats, e.g. GitHub stars or article counts. */
+  stats?: { icon: IconName; text: string }[];
+}
+
+const { stats = [] } = Astro.props;
+---
+
+<section aria-labelledby="hero-heading" class="flex flex-col gap-7">
+  <div class="flex flex-col gap-4">
+    <Image
+      src={profileImage}
+      alt={SITE.name}
+      width={112}
+      height={112}
+      densities={[1, 2]}
+      loading="eager"
+      fetchpriority="high"
+      class="size-28 rounded-full object-cover ring-1 ring-zinc-200"
+    />
+    <h1 id="hero-heading" class="text-2xl font-semibold tracking-tight">{SITE.name}</h1>
+    <p class="leading-7 text-zinc-600">{SITE.role} · {SITE.location}</p>
+    {SITE.bio.map((paragraph) => <p class="max-w-xl leading-7 text-zinc-600">{paragraph}</p>)}
+  </div>
+
+  <div class="flex flex-wrap items-center gap-5">
+    <SocialLinks />
+    <a
+      href={SITE.resumeUrl}
+      target="_blank"
+      rel="noopener"
+      class="group inline-flex items-center gap-1.5 border border-zinc-200 px-3 py-1 font-mono text-sm text-zinc-600 transition-colors hover:border-zinc-400 hover:bg-zinc-50 hover:text-zinc-900"
+    >
+      resume <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  {
+    stats.length > 0 && (
+      <div class="flex flex-col gap-2 font-mono text-sm text-zinc-500">
+        {stats.map((stat) => (
+          <div class="flex items-center gap-2.5">
+            <Icon name={stat.icon} size={16} />
+            <span class="tabular-nums">{stat.text}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+</section>

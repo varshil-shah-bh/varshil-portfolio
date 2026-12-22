@@ -1,0 +1,81 @@
+---
+import { getImage } from 'astro:assets';
+import profileImage from '~/assets/profile.jpg';
+import BlogList from '~/components/BlogList.astro';
+import Contact from '~/components/Contact.astro';
+import EducationList from '~/components/EducationList.astro';
+import ExperienceList from '~/components/ExperienceList.astro';
+import Hero from '~/components/Hero.astro';
+import type { IconName } from '~/components/Icon.astro';
+import ProjectList from '~/components/ProjectList.astro';
+import Section from '~/components/Section.astro';
+import SkillList from '~/components/SkillList.astro';
+import { DATA_SOURCES } from '~/config/site';
+import { EDUCATION } from '~/data/education';
+import { EXPERIENCE } from '~/data/experience';
+import { SKILLS } from '~/data/skills';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getBlogPosts } from '~/lib/medium';
+import { getProjects } from '~/lib/projects';
+import { absoluteUrl, graph, personSchema, profilePageSchema, websiteSchema } from '~/lib/structured-data';
+
+const FEATURED_PROJECTS = 4;
+const LATEST_POSTS = 3;
+
+const [projects, posts, personImage] = await Promise.all([
+  getProjects(),
+  getBlogPosts(),
+  getImage({ src: profileImage, width: 400, height: 400, format: 'jpg' }),
+]);
+
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const totalStars = projects.reduce((sum, project) => sum + project.stars, 0);
+const stats: { icon: IconName; text: string }[] = [
+  ...(projects.length > 0
+    ? [{ icon: 'github' as const, text: `${plural(projects.length, 'project')}  ·  ${plural(totalStars, 'star')}` }]
+    : []),
+  ...(posts.length > 0 ? [{ icon: 'medium' as const, text: plural(posts.length, 'article') }] : []),
+];
+
+const jsonLd = graph(personSchema(absoluteUrl(personImage.src)), websiteSchema(), profilePageSchema());
+---
+
+<BaseLayout type="profile" jsonLd={jsonLd}>
+  <Hero stats={stats} />
+
+  <Section id="experience" title="Experience" description="Where I’ve worked and what I’ve shipped.">
+    <ExperienceList items={EXPERIENCE} />
+  </Section>
+
+  <Section
+    id="projects"
+    title="Projects"
+    description="Some of the things I’ve been building."
+    viewAll={projects.length > FEATURED_PROJECTS ? { href: '/projects' } : undefined}
+  >
+    <ProjectList projects={projects.slice(0, FEATURED_PROJECTS)} />
+  </Section>
+
+  <Section
+    id="blog"
+    title="Writing"
+    description="Notes on backend engineering, published on Medium."
+    viewAll={posts.length > LATEST_POSTS
+      ? { href: '/blog' }
+      : { href: `https://medium.com/@${DATA_SOURCES.mediumUsername}`, label: 'medium', external: true }}
+  >
+    <BlogList posts={posts.slice(0, LATEST_POSTS)} />
+  </Section>
+
+  <Section id="skills" title="Skills" description="Tools and technologies I work with.">
+    <SkillList groups={SKILLS} />
+  </Section>
+
+  <Section id="education" title="Education">
+    <EducationList items={EDUCATION} />
+  </Section>
+
+  <Section id="contact" title="Contact" description="Let’s build something together.">
+    <Contact />
+  </Section>
+</BaseLayout>

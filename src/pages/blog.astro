@@ -1,0 +1,32 @@
+---
+import BlogList from '~/components/BlogList.astro';
+import PageHeader from '~/components/PageHeader.astro';
+import Section from '~/components/Section.astro';
+import { SITE } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getBlogPosts, mediumProfileUrl } from '~/lib/medium';
+import { breadcrumbSchema, collectionPageSchema, graph } from '~/lib/structured-data';
+
+const posts = await getBlogPosts();
+
+const title = 'Blog';
+const description = `Articles by ${SITE.name} on backend engineering, system design, Node.js and AWS.`;
+const jsonLd = graph(
+  collectionPageSchema('/blog', `${title} | ${SITE.name}`, description),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: title, path: '/blog' },
+  ]),
+);
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader title={title} description="Things I’ve learned about backend engineering, written on Medium." />
+  <Section
+    id="all-posts"
+    title={`Latest articles (${posts.length})`}
+    viewAll={{ href: mediumProfileUrl(), label: 'medium', external: true }}
+  >
+    <BlogList posts={posts} detailed />
+  </Section>
+</BaseLayout>

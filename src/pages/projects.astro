@@ -1,0 +1,32 @@
+---
+import PageHeader from '~/components/PageHeader.astro';
+import ProjectList from '~/components/ProjectList.astro';
+import Section from '~/components/Section.astro';
+import { DATA_SOURCES, SITE } from '~/config/site';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getProjects } from '~/lib/projects';
+import { breadcrumbSchema, collectionPageSchema, graph } from '~/lib/structured-data';
+
+const projects = await getProjects();
+
+const title = 'Projects';
+const description = `Open-source and personal projects built by ${SITE.name}, ${SITE.role.toLowerCase()} — backend services, APIs and cloud systems.`;
+const jsonLd = graph(
+  collectionPageSchema('/projects', `${title} | ${SITE.name}`, description),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: title, path: '/projects' },
+  ]),
+);
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader title={title} description="Backend services, APIs and side projects I’ve built." />
+  <Section
+    id="all-projects"
+    title={`All projects (${projects.length})`}
+    viewAll={{ href: DATA_SOURCES.githubProfileUrl, label: 'github', external: true }}
+  >
+    <ProjectList projects={projects} />
+  </Section>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import type { Experience } from '~/data/experience';
+import { formatDuration, formatYearMonth } from '~/lib/format';
+
+interface Props {
+  items: Experience[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="flex flex-col">
+  {
+    items.map((job) => (
+      <li class="flex flex-col gap-2 border-b border-zinc-200 py-5 first:pt-0 last:border-0 last:pb-0">
+        <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <h3 class="font-medium">
+            {job.role}
+            <span class="font-normal text-zinc-400"> @ </span>
+            {job.companyUrl ? (
+              <a
+                href={job.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900"
+              >
+                {job.company}
+              </a>
+            ) : (
+              job.company
+            )}
+          </h3>
+          <p class="shrink-0 font-mono text-xs text-zinc-500 tabular-nums">
+            <time datetime={job.start}>{formatYearMonth(job.start)}</time>
+            {' — '}
+            {job.end ? <time datetime={job.end}>{formatYearMonth(job.end)}</time> : 'present'}
+          </p>
+        </div>
+        <p class="font-mono text-xs text-zinc-400">
+          {[job.employmentType, job.location, formatDuration(job.start, job.end)].filter(Boolean).join(' · ')}
+        </p>
+        <p class="text-sm leading-6 text-pretty text-zinc-600">{job.summary}</p>
+        {job.highlights && job.highlights.length > 0 && (
+          <ul class="flex flex-col gap-1 text-sm leading-6 text-zinc-600">
+            {job.highlights.map((point) => (
+              <li class="flex gap-2">
+                <span aria-hidden="true" class="font-mono text-zinc-400">
+                  –
+                </span>
+                <span class="text-pretty">{point}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {job.tech && job.tech.length > 0 && (
+          <ul class="mt-1 flex flex-wrap gap-1.5" aria-label="Technologies used">
+            {job.tech.map((tech) => (
+              <li class="tag">{tech}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ol>

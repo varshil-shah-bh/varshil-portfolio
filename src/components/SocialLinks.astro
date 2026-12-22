@@ -1,0 +1,25 @@
+---
+import { SOCIAL_LINKS } from '~/config/site';
+import Icon from './Icon.astro';
+---
+
+<ul class="flex items-center gap-5 text-zinc-500" aria-label="Social links">
+  {
+    SOCIAL_LINKS.map((link) => {
+      const external = link.url.startsWith('http');
+      return (
+        <li class="flex">
+          <a
+            href={link.url}
+            title={link.label}
+            aria-label={link.label}
+            {...(external && { target: '_blank', rel: 'me noopener noreferrer' })}
+            class="hover:text-zinc-900"
+          >
+            <Icon name={link.icon} size={20} />
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>

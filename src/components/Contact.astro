@@ -1,0 +1,45 @@
+---
+import { SITE, SOCIAL_LINKS } from '~/config/site';
+import HoverArrow from './HoverArrow.astro';
+
+const linkedin = SOCIAL_LINKS.find((link) => link.icon === 'linkedin');
+---
+
+<div class="flex flex-col gap-3">
+  <p class="max-w-xl leading-7 text-zinc-600">
+    Open to backend engineering roles, collaborations and interesting problems. The fastest way to reach me
+    is email{linkedin && ' or LinkedIn'}.
+  </p>
+  <div class="flex flex-col">
+    {
+      SITE.email && (
+        <a
+          href={`mailto:${SITE.email}`}
+          class="group flex items-center justify-between gap-4 border-b border-zinc-200 px-2 py-3 transition-colors hover:bg-zinc-50"
+        >
+          <span class="flex flex-col gap-0.5">
+            <span>{SITE.email}</span>
+            <span class="font-mono text-xs text-zinc-500">email</span>
+          </span>
+          <HoverArrow />
+        </a>
+      )
+    }
+    {
+      linkedin && (
+        <a
+          href={linkedin.url}
+          target="_blank"
+          rel="me noopener noreferrer"
+          class="group flex items-center justify-between gap-4 border-b border-zinc-200 px-2 py-3 transition-colors hover:bg-zinc-50"
+        >
+          <span class="flex flex-col gap-0.5">
+            <span>{new URL(linkedin.url).pathname.replace(/^\/|\/$/g, '')}</span>
+            <span class="font-mono text-xs text-zinc-500">linkedin</span>
+          </span>
+          <HoverArrow />
+        </a>
+      )
+    }
+  </div>
+</div>

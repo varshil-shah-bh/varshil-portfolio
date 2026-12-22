@@ -1,0 +1,47 @@
+---
+import geistWoff2 from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import geistMonoWoff2 from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
+import Footer from '~/components/Footer.astro';
+import Header from '~/components/Header.astro';
+import Seo, { type SeoProps } from '~/components/Seo.astro';
+import { SITE } from '~/config/site';
+import '~/styles/global.css';
+
+type Props = SeoProps;
+---
+
+<!doctype html>
+<html lang={SITE.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content={SITE.themeColor} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={geistWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistMonoWoff2} as="font" type="font/woff2" crossorigin />
+
+    <Seo {...Astro.props} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only font-mono text-sm focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-zinc-900 focus:px-3 focus:py-2 focus:text-white"
+    >
+      skip to content
+    </a>
+    <div class="mx-auto flex min-h-screen max-w-2xl flex-col px-6">
+      <Header />
+      <main id="main" class="flex-1">
+        <div class="flex flex-col gap-14 py-8">
+          <slot />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

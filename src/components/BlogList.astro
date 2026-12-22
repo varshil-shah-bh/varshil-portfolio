@@ -1,0 +1,61 @@
+---
+import { formatDate } from '~/lib/format';
+import { mediumProfileUrl, type BlogPost } from '~/lib/medium';
+import HoverArrow from './HoverArrow.astro';
+
+interface Props {
+  posts: BlogPost[];
+  /** Show excerpts and tags (used on the /blog page). */
+  detailed?: boolean;
+}
+
+const { posts, detailed = false } = Astro.props;
+const MAX_TAGS = 3;
+---
+
+{
+  posts.length > 0 ? (
+    <ul class="flex flex-col">
+      {posts.map((post) => (
+        <li>
+          <a
+            href={post.url}
+            target="_blank"
+            rel="noopener"
+            class="group flex items-start justify-between gap-4 border-b border-zinc-200 px-2 py-3 transition-colors hover:bg-zinc-50"
+          >
+            <article class="flex flex-col gap-0.5">
+              <h3 class="line-clamp-2">{post.title}</h3>
+              {detailed && post.excerpt && (
+                <p class="mt-1 line-clamp-2 text-sm leading-6 text-zinc-600">{post.excerpt}</p>
+              )}
+              <p class="font-mono text-xs text-zinc-500">
+                <time datetime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
+                {` · ${post.readingMinutes} min read`}
+                {detailed && post.tags.length > 0 && ` · ${post.tags.slice(0, MAX_TAGS).join(', ')}`}
+              </p>
+            </article>
+            <span class="mt-0.5">
+              <HoverArrow />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <a
+      href={mediumProfileUrl()}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group flex items-start justify-between gap-4 border-b border-zinc-200 px-2 py-3 transition-colors hover:bg-zinc-50"
+    >
+      <span class="flex flex-col gap-0.5">
+        <span>New articles are on the way</span>
+        <span class="font-mono text-xs text-zinc-500">follow on medium</span>
+      </span>
+      <span class="mt-0.5">
+        <HoverArrow />
+      </span>
+    </a>
+  )
+}
